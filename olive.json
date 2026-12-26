@@ -1,0 +1,13 @@
+{
+  "knobs": [
+    {"id": "title", "label": "Title", "type": "text", "max": 40, "default": "Pocket Garden"},
+    {"id": "tagline", "label": "Tagline", "type": "text", "max": 60, "default": "Tap anywhere to plant a flower."},
+    {"id": "mixed", "label": "Mixed flower colours", "type": "toggle", "default": true},
+    {"id": "flower", "label": "Flower colour (when mixed is off)", "type": "color", "default": "#ff6b8b"},
+    {"id": "stem", "label": "Stem colour", "type": "color", "default": "#4dd4ac"}
+  ],
+  "assets": [
+    {"id": "logo", "label": "Logo picture", "type": "image", "path": "assets/leaf.svg"},
+    {"id": "ground", "label": "Ground picture", "type": "image", "path": "assets/soil.svg"}
+  ]
+}

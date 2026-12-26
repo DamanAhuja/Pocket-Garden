@@ -3,7 +3,19 @@ const canvas = document.getElementById('garden');
 const ctx = canvas.getContext('2d');
 const countEl = document.getElementById('count');
 const flowers = [];
-const COLORS = ['#ff6b8b', '#ffc145', '#7c5cff', '#4dd4ac', '#ff9f43'];
+let COLORS = ['#ff6b8b', '#ffc145', '#7c5cff', '#4dd4ac', '#ff9f43'];
+let STEM = '#4dd4ac';
+
+// Remix knobs (olive.json): Olive serves the values as olive-knobs.json next to the page.
+// Anywhere else the file isn't there and the garden keeps its own look.
+fetch('olive-knobs.json').then((r) => (r.ok ? r.json() : null)).then((k) => {
+  if (!k) return;
+  if (k.title) document.querySelector('h1').textContent = k.title;
+  if (k.tagline) document.querySelector('header p').textContent = k.tagline;
+  if (k.mixed === false && k.flower) COLORS = [k.flower];
+  if (k.stem) STEM = k.stem;
+  flowers.forEach((f, i) => { f.color = COLORS[i % COLORS.length]; });
+}).catch(() => {});
 
 function resize() {
   const r = canvas.getBoundingClientRect();
@@ -43,7 +55,7 @@ function draw(t) {
     const sway = Math.sin(t / 900 + f.x) * 6 * grow;
     const headY = f.base - (f.base - f.top) * grow;
 
-    ctx.strokeStyle = '#4dd4ac';
+    ctx.strokeStyle = STEM;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(f.x, f.base);
